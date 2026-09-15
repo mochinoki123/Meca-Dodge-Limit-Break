@@ -3432,6 +3432,7 @@ MonoBehaviour:
   LBfailedGauge: 200
   tGrazeGauge: 100
   tParryGauge: 300
+  hGrazeGauge: 10
   useLB: 300
   useOC: 200
   usePD: 100

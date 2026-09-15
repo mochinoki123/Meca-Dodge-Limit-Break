@@ -26,6 +26,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int tGrazeGauge;
     [SerializeField] private int tParryGauge;
 
+    [Header("ハードモードゲージ増加量")]
+    [SerializeField] private int hGrazeGauge;
+
     [Header("ゲージ使用量")]
     [SerializeField] private int useLB;
     [SerializeField] private int useOC;
@@ -58,6 +61,7 @@ public class GameManager : MonoBehaviour
     private float lastComboTime = 0;
 
     private bool isTutorial;
+    private bool isHardMode;
 
     private void Awake()
     {
@@ -102,13 +106,23 @@ public class GameManager : MonoBehaviour
         if (scene.name == "Player")
         {
             clearFlag.ResetGameFlag();
+            isTutorial = false;
+            isHardMode = false;
             IsPlayerDead = false;
         }
 
         if (scene.name == "Tutorial")
         {
+            isHardMode = false;
             isTutorial = true;
             IsPlayerDead = false;
+        }
+
+        if (scene.name == "hardmode")
+        {
+            clearFlag.ResetGameFlag();
+            isTutorial = false;
+            isHardMode = true;
         }
     }
 
@@ -125,6 +139,10 @@ public class GameManager : MonoBehaviour
         {
             if (state == AddGaugeState.Graze) AddGage(tGrazeGauge);
             if (state == AddGaugeState.Parry) AddGage(tParryGauge);
+        }
+        if (isHardMode)
+        {
+            if (state == AddGaugeState.Graze) AddGage(hGrazeGauge);
         }
         if (state == AddGaugeState.Graze) AddGage(grazeGauge);
         if (state == AddGaugeState.Parry) AddGage(parryGauge);

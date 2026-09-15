@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine.SceneManagement;
+using UnityEngine.Android;
 
 public class PlayerMove : MonoBehaviour
 {
@@ -11,6 +13,12 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private float jumpForce;
     [SerializeField] private float rotateSpeed = 10f;
     [SerializeField] private AudioClip dash;
+
+    [Header("ハードモードの設定")]
+    [SerializeField] private float hWalkSpeed;
+    [SerializeField] private float hRunSpeed;
+    [SerializeField] private float hRunTime;
+    [SerializeField] private float hRunCoolTime;
 
     Rigidbody rb;
     Vector2 inputVec;
@@ -24,6 +32,7 @@ public class PlayerMove : MonoBehaviour
     bool goJump = false;
     public bool isRun = false;
     bool isRunCoolTime = false;
+    private bool isHardMode = false;
 
     void Awake()
     {
@@ -34,6 +43,28 @@ public class PlayerMove : MonoBehaviour
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
         lb = GetComponent<LimitBreak>();
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "hardmode")
+        {
+            isHardMode = true;
+        }
+        else
+        {
+            isHardMode = false;
+        }
     }
 
     // Input System コールバック
