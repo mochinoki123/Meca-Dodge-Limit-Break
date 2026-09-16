@@ -48,6 +48,7 @@ public class Scene : MonoBehaviour
     private void OnDisable()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        HideAllCanvases();
     }
 
     private bool CanTransition()
@@ -170,7 +171,6 @@ public class Scene : MonoBehaviour
     async public void OnHardButton()
     {
         if (!CanTransition()) return;
-        HideAllCanvases();
         IsHardMode = true; // ★ ハードモード中なのでフラグをオン
         await Task.Delay(500);
         //FadeManager.Instance.LoadScene("Loading", 1f);
@@ -181,7 +181,6 @@ public class Scene : MonoBehaviour
     async public void OnNoButton()
     {
         if (!CanTransition()) return;
-        HideAllCanvases();
         await Task.Delay(500);
         FadeManager.Instance.LoadScene("Title", 1f);
     }
