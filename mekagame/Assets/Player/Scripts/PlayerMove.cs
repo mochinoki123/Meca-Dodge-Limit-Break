@@ -14,10 +14,6 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private float rotateSpeed = 10f;
     [SerializeField] private AudioClip dash;
 
-    [Header("ハードモードの設定")]
-    [SerializeField] private float hRunSpeed;
-    [SerializeField] private float hRunTime;
-
     Rigidbody rb;
     Vector2 inputVec;
     Vector3 movVec;
@@ -30,7 +26,6 @@ public class PlayerMove : MonoBehaviour
     bool goJump = false;
     public bool isRun = false;
     bool isRunCoolTime = false;
-    private bool isHardMode = false;
 
     void Awake()
     {
@@ -43,27 +38,6 @@ public class PlayerMove : MonoBehaviour
         lb = GetComponent<LimitBreak>();
     }
 
-    private void OnEnable()
-    {
-        SceneManager.sceneLoaded += OnSceneLoaded;
-    }
-
-    private void OnDisable()
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-    }
-
-    void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, LoadSceneMode mode)
-    {
-        if (scene.name == "hardmode")
-        {
-            isHardMode = true;
-        }
-        else
-        {
-            isHardMode = false;
-        }
-    }
 
     // Input System コールバック
     private void OnMove(InputValue value) => inputVec = value.Get<Vector2>();
@@ -128,10 +102,10 @@ public class PlayerMove : MonoBehaviour
         isRun = true;
         animator.SetBool("IsRun", true);
 
-        float dashSpeed = oc.IsOC.CurrentValue ? oc.oCSpeed : (isHardMode ? hRunSpeed : runSpeed);
+        float dashSpeed = oc.IsOC.CurrentValue ? oc.oCSpeed : runSpeed;
         float timer = 0f;
 
-        while (timer < (isHardMode ? hRunTime : runTime))
+        while (timer < runTime)
         {
             rb.linearVelocity =
                 transform.forward * dashSpeed +
