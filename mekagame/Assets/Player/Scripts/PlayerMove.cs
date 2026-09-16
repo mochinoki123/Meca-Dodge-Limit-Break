@@ -15,10 +15,8 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private AudioClip dash;
 
     [Header("ハードモードの設定")]
-    [SerializeField] private float hWalkSpeed;
     [SerializeField] private float hRunSpeed;
     [SerializeField] private float hRunTime;
-    [SerializeField] private float hRunCoolTime;
 
     Rigidbody rb;
     Vector2 inputVec;
@@ -130,10 +128,10 @@ public class PlayerMove : MonoBehaviour
         isRun = true;
         animator.SetBool("IsRun", true);
 
-        float dashSpeed = oc.IsOC.CurrentValue ? oc.oCSpeed : runSpeed;
+        float dashSpeed = oc.IsOC.CurrentValue ? oc.oCSpeed : (isHardMode ? hRunSpeed : runSpeed);
         float timer = 0f;
 
-        while (timer < runTime)
+        while (timer < (isHardMode ? hRunTime : runTime))
         {
             rb.linearVelocity =
                 transform.forward * dashSpeed +

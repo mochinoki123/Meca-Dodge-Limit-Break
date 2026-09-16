@@ -5468,6 +5468,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 794c4e22a5c53b5459deff671f5385d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutIn
+  cutIn: {fileID: 0}
 --- !u!1 &909017578
 GameObject:
   m_ObjectHideFlags: 0
@@ -12492,6 +12493,7 @@ MonoBehaviour:
   LBfailedGauge: 200
   tGrazeGauge: 0
   tParryGauge: 0
+  hGrazeGauge: 0
   useLB: 0
   useOC: 0
   usePD: 0
@@ -13459,8 +13461,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3723515226213197009, guid: d7f2df245d75d6b4c8c01145145c9171, type: 3}
+      propertyPath: hRunTime
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3723515226213197009, guid: d7f2df245d75d6b4c8c01145145c9171, type: 3}
       propertyPath: runSpeed
       value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 3723515226213197009, guid: d7f2df245d75d6b4c8c01145145c9171, type: 3}
+      propertyPath: hRunSpeed
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 3759398697348694051, guid: d7f2df245d75d6b4c8c01145145c9171, type: 3}
       propertyPath: m_Name
@@ -13579,6 +13589,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 794c4e22a5c53b5459deff671f5385d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutIn
+  cutIn: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -4339,6 +4339,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 794c4e22a5c53b5459deff671f5385d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutIn
+  cutIn: {fileID: 0}
 --- !u!1 &662346529
 GameObject:
   m_ObjectHideFlags: 0
@@ -9502,7 +9503,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4b6f99e8bc54541bbd149b014ff441c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnvMapAnimator
-  RotationSpeeds: {x: 0, y: 0, z: 0}
 --- !u!1 &1456681972
 GameObject:
   m_ObjectHideFlags: 0
@@ -12522,7 +12522,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17136225f5ba1ce47a0b8df80d8541bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clearFlag: {fileID: 0}
+  clearFlag: {fileID: 11400000, guid: b20a79a8b5672a24ba715bb6d2bb63d7, type: 2}
   maxGage: 300
   nowGage: 0
   lifeGage: {fileID: 0}
@@ -12532,6 +12532,7 @@ MonoBehaviour:
   LBfailedGauge: 0
   tGrazeGauge: 0
   tParryGauge: 0
+  hGrazeGauge: 0
   useLB: 300
   useOC: 200
   usePD: 100
@@ -13500,10 +13501,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3723515226213197009, guid: d7f2df245d75d6b4c8c01145145c9171, type: 3}
       propertyPath: runTime
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3723515226213197009, guid: d7f2df245d75d6b4c8c01145145c9171, type: 3}
+      propertyPath: hRunTime
       value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 3723515226213197009, guid: d7f2df245d75d6b4c8c01145145c9171, type: 3}
       propertyPath: runSpeed
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 3723515226213197009, guid: d7f2df245d75d6b4c8c01145145c9171, type: 3}
+      propertyPath: hRunSpeed
       value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 3759398697348694051, guid: d7f2df245d75d6b4c8c01145145c9171, type: 3}
