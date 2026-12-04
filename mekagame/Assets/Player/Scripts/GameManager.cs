@@ -103,6 +103,8 @@ public class GameManager : MonoBehaviour
 
         isTutorial = false;
 
+        IsPlayerDead = false;
+
         if (scene.name == "Player")
         {
             clearFlag.ResetGameFlag();

@@ -35,6 +35,7 @@ public class LifeGage : MonoBehaviour
         if (nowLife == 1)
         {
             nowLife--;
+            UIReset();
             GameManager.Instance.Die();
             return;
         }
